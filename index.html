@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SampleRoute · Robot control</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <a class="brand" href="#control"><span>✚</span> SampleRoute</a>
+      <nav aria-label="Workspace">
+        <a href="#control" data-page="control">Control</a>
+        <a href="#room1" data-page="room1">Room 1</a>
+        <a href="#room2" data-page="room2">Room 2</a>
+      </nav>
+      <span class="connection" id="connection" data-online="false">
+        <i></i><span id="connectionText">Robot offline</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="heading">
+      <p class="eyebrow" id="context">TRANSPORT WORKSPACE</p>
+      <h1 id="title">Robot control</h1>
+      <p id="subtitle">Send the sample transport robot to a room and follow its progress.</p>
+    </div>
+
+    <div class="layout">
+      <section class="card map">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FLOOR ROUTE</p>
+            <h2>Collection to laboratory</h2>
+          </div>
+          <span class="badge" id="mapStatus">Robot offline</span>
+        </div>
+        <div class="floor" id="floor" data-room="unknown">
+          <div class="station">
+            <span class="station-icon" aria-hidden="true">✚</span>
+            <strong>Room 1</strong><small>Collection</small>
+          </div>
+          <div class="lane" aria-hidden="true">
+            <span class="robot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+                <rect x="5" y="7" width="14" height="11" rx="3"/>
+                <path d="M12 7V4m-8 8H2m18 0h2M9 12h.01m6 0h.01M9 15h6" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="station">
+            <span class="station-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3M8 15h8"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <strong>Room 2</strong><small>Laboratory</small>
+          </div>
+        </div>
+        <div class="map-foot"><span><i></i> Robot</span><span>Route schematic</span></div>
+      </section>
+
+      <section class="card dispatch">
+        <p class="eyebrow">DESTINATION</p>
+        <h2>Send the robot</h2>
+        <button class="usb" id="usb" type="button">Connect Arduino via USB</button>
+
+        <form id="dispatch">
+          <label for="sample">Sample ID <small>Optional</small></label>
+          <input id="sample" maxlength="32" placeholder="e.g. LAB-001" autocomplete="off">
+          <label class="check" id="loadLabel" hidden>
+            <input id="loaded" type="checkbox"> Sample loaded onto the robot
+          </label>
+          <div class="buttons">
+            <button id="go1" value="1" disabled>Go to Room 1</button>
+            <button id="go2" value="2" disabled>Go to Room 2</button>
+          </div>
+        </form>
+
+        <p class="hint" id="hint"></p>
+        <form id="locate" hidden>
+          <label for="startRoom">Verified starting room</label>
+          <select id="startRoom">
+            <option value="1">Room 1</option>
+            <option value="2">Room 2</option>
+          </select>
+          <label class="check"><input type="checkbox" required> I verified the robot is stopped in this room.</label>
+          <button>Save robot location</button>
+        </form>
+        <p id="error" role="alert"></p>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Current trip</h2>
+          <span class="badge" id="tripStatus" role="status">Robot offline</span>
+        </div>
+        <dl>
+          <div><dt>Location</dt><dd id="location">Unknown</dd></div>
+          <div><dt>Destination</dt><dd id="target">—</dd></div>
+          <div><dt>Sample ID</dt><dd id="sampleValue">—</dd></div>
+          <div><dt>Trip ID</dt><dd id="tripId">—</dd></div>
+        </dl>
+        <form id="receipt" hidden>
+          <label class="check"><input type="checkbox" required> I collected the sample.</label>
+          <button>Confirm receipt</button>
+        </form>
+        <a id="receiptLink" hidden></a>
+      </section>
+
+      <section class="card">
+        <h2>Activity</h2>
+        <ul id="events"></ul>
+      </section>
+
+      <section class="card history" id="history" hidden>
+        <h2>Trip history</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Trip</th><th>Route</th><th>Sample</th><th>Mode</th><th>Status</th></tr>
+            </thead>
+            <tbody id="historyRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer>SampleRoute · Medical sample transport · University of Jeddah graduation project</footer>
+  </main>
+</body>
+</html>
